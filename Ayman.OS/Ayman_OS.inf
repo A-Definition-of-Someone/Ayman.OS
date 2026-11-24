@@ -1,0 +1,59 @@
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = BOOTX64
+  FILE_GUID                      = b0c655c0-c625-40dd-a07b-229d5753fe6d
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UefiMain
+
+[Sources]
+  Bootloader/Bootloader.cpp
+  PrintTo/PrintTo.cpp
+  Drivers/SerialPort/SerialPort.cpp
+  Drivers/SerialPort/SerialPortDriver.nasm
+  Drivers/CPU/CPUID.nasm
+  Drivers/CPU/Generic.cpp
+  Memory.Allocate/Memory.Allocate.cpp
+  String.Format/String.Format.cpp
+  Exceptions/ExceptionStubs.nasm
+  Exceptions/Exceptions.cpp
+  Interrupts/InterruptStubs.nasm
+  Interrupts/Interrupts.cpp
+  MSR/MSR.cpp
+  Drivers/CPU/ReadMSR.nasm
+  Drivers/CPU/SwapGS.nasm
+  Drivers/CPU/WriteMSR.nasm
+  APICTimer/APICTimer.cpp
+  APICTimer/APICTimerStub.nasm
+  Kernel/Kernel.cpp
+  Bootloader/HandoverToKernel.nasm
+  PageMap.IdentityMapping/PageMap.IdentityMapping.cpp
+
+[Packages]
+  MdePkg/MdePkg.dec
+  generate/efi/AcpiPkg.dec
+  PkgDec.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib
+  RngLib
+  PrintLib
+  BaseMemoryLib
+  PeCoffLib
+  SerialPortLib
+  Library.Neutral
+  #Ayman_OS.ACPI
+
+[Protocols]
+  gEfiSimplePointerProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiPciIoProtocolGuid
+  gEfiUsb2HcProtocolGuid
+  gEfiUsbIoProtocolGuid
+  
+[BuildOptions]
+  NASM:*_*_*_CC_FLAGS = -f elf64
+  GCC:*_*_*_DLINK_FLAGS = -T$(WORKSPACE)/Ayman.OS/KernelLinker.ld
+  GCC:*_*_X64_CXX_FLAGS = -std=c++26
+  GCC:*_*_*_CC_FLAGS  = -U__linux__ -U_LINUX -D_EDK2_EFI

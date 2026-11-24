@@ -1,0 +1,8 @@
+[Defines]
+  DEC_SPECIFICATION = 0x00010005
+  PACKAGE_NAME      = NeutralPkg
+  PACKAGE_GUID      = 9ec1f66a-ca94-4762-af70-9e623cd6bf49
+  PACKAGE_VERSION   = 1.0
+
+[Includes]
+  Include

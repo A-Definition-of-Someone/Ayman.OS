@@ -1,0 +1,21 @@
+[Defines]
+  INF_VERSION                    = 0x0001001B
+  BASE_NAME                      = Library.Neutral
+  FILE_GUID                      = ace39994-f19f-44fb-bdc4-5fcf617112d2
+  MODULE_TYPE                    = BASE
+  LIBRARY_CLASS  = Library.Neutral
+
+[Sources]
+  Include/Memory.Clear/Memory.Clear.cpp
+  Include/String.Format/String.Format.cpp
+
+[Packages]
+  NeutralPkg.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+
+[Protocols]
+  
+[BuildOptions]
+  
