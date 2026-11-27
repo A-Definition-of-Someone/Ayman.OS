@@ -1,0 +1,6 @@
+[submodule "edk2"]
+	path = edk2
+	url = https://github.com/tianocore/edk2.git
+[submodule "acpica"]
+	path = acpica
+	url = https://github.com/open-acpica/acpica.git

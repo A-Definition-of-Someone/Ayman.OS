@@ -15,8 +15,11 @@ HandoverToKernel:
     LGDT [rsi]
     mov rsi, [rdi + HandoverToKernelStruc.IDTR]
     LIDT [rsi]
-    LTR [rdi + HandoverToKernelStruc.TSSSelector]
+    mov si, [rdi + HandoverToKernelStruc.TSSSelector]
+    LTR si
 
+    mov r8w, [rdi + HandoverToKernelStruc.KernelCodeSegmentSelector]
+    mov r9w, [rdi + HandoverToKernelStruc.KernelDataSegmentSelector]
     call ReloadSegments
 
     sti ; Enable Interrupt 
