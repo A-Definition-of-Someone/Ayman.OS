@@ -317,3 +317,17 @@ gdb Build/Ayman/RELEASE_GCC/X64/BOOTX64.debug
 add-symbol-file Build/Ayman/RELEASE_GCC/X64/BOOTX64.debug 0xTextRegionAddress -s .data 0xDataRegionAddress
 ```
 
+# First Time Setup (Using Podman)
+1) Build Container Image\
+Make sure Terminal or Console current directory is the workspace folder
+```
+podman build -f Dockerfile -v .:/edk2container -t edk2image:latest
+```
+2) Run Container Image\
+Make sure Terminal or Console current directory is the workspace folder. \
+The `-it` is so the container doesn't stop after scripts are done so any additional commands or retries on building can be done without restarting the container
+```
+podman run -it -v .:/edk2container --name edk2container localhost/edk2image
+```
+3) Build Disk Image to store OS Efi\
+[Click to See Section Create Img (QEMU)](#create-img-qemu)

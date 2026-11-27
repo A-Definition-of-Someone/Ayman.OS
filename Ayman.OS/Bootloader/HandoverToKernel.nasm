@@ -10,7 +10,8 @@ extern KernelMain ; extern "C" void KernelMain
 HandoverToKernel:
     cli ; Clear Clearable Interrupts to ensure PML4 is not interrupted during switching
     mov rsp, [rdi + HandoverToKernelStruc.TopStackAddress]
-    mov cr3, [rdi + HandoverToKernelStruc.CR3]
+    mov rsi, [rdi + HandoverToKernelStruc.CR3]
+    mov cr3, rsi
     mov rsi, [rdi + HandoverToKernelStruc.GDTR]
     LGDT [rsi]
     mov rsi, [rdi + HandoverToKernelStruc.IDTR]
