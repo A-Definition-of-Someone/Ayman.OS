@@ -98,7 +98,6 @@ Notice how there is a switch case for both low and high parts of ERDP address an
 - build-essential
 - iasl
 - ovmf (Either from OvmfPkg EDK2 or apt install)
-- kpartx
 
 # First Time Setup
 ## Setup EDK2
@@ -174,7 +173,7 @@ build -p PkgDsc.dsc -a X64 -t GCC -b RELEASE
 3) Attach IMG
 - Map the img
 ```
-sudo kpartx -av -p _KernelImg SK.img
+sudo kpartx -av SK.img
 ```
 - losetup -a (Check which loop we need to refer to, typically loop0)
 ```
@@ -182,12 +181,12 @@ losetup -a
 ```
 - Mount
 ```
-udisksctl mount -b /dev/mapper/loop*_KernelImg1
+udisksctl mount -b /dev/mapper/loop0p1
 ```
 4) Drag and Drop EFI to root of mount
 5) Unmount and Delete Loop Device
 ```
-udisksctl unmount -b /dev/mapper/loop*_KernelImg1
+udisksctl unmount -b /dev/mapper/loop0p1
 ```
 ```
 sudo kpartx -d SK.img
@@ -212,8 +211,7 @@ qemu-system-x86_64 \
   -serial stdio \
   -smp sockets=1,cores=2,threads=1 \
   -enable-kvm \
-  -cpu host \
-  -display sdl
+  -cpu host
 ```
 - QEMU: No Reboots on Crash, Assembly Logging Enabled with in_asm, USB Attached, and no Logs
 ```
