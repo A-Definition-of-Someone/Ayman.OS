@@ -221,7 +221,7 @@ namespace Memory::Allocate{
         if(SizeInBytes == 0 || AlignByBytes == 0 || Ptr == nullptr){ 
             Status = EFI_INVALID_PARAMETER;
             PrintTo::Everything(String::Format::ToString(&StringBuffer[0], StringBufferSize, 
-                "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %llu]: %a\n", 
+                "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %b]: %a\n", 
                 200, SizeInBytes, AlignByBytes, is32BitAddressing, String::Format::ConvertEFIStatus(Status)), 300);
             return Status; 
         }
@@ -232,7 +232,7 @@ namespace Memory::Allocate{
             *Ptr = reinterpret_cast<void*>(Node->AlignedAllocatedAddress);
             
             PrintTo::Everything(String::Format::ToString(&StringBuffer[0], StringBufferSize, 
-                "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %llu]: %a\n", 
+                "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %b]: %a\n", 
                 200, SizeInBytes, AlignByBytes, is32BitAddressing, String::Format::ConvertEFIStatus(Status)), 300);
             return Status;
         }
@@ -245,7 +245,7 @@ namespace Memory::Allocate{
             if(NextAddressAfterAllocated >= Address64Bit::OutsideRangeAddress){
                 Status = EFI_OUT_OF_RESOURCES;
                 PrintTo::Everything(String::Format::ToString(&StringBuffer[0], StringBufferSize, 
-                    "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %llu]: %a\n", 
+                    "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %b]: %a\n", 
                     200, SizeInBytes, AlignByBytes, is32BitAddressing, String::Format::ConvertEFIStatus(Status)), 300);
                 return Status; 
             }
@@ -263,7 +263,7 @@ namespace Memory::Allocate{
             Address64Bit::NextAddress = NextAddressAfterAllocated;
 
             PrintTo::Everything(String::Format::ToString(&StringBuffer[0], StringBufferSize, 
-                "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %llu]: %a\n", 
+                "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %b]: %a\n", 
                 200, SizeInBytes, AlignByBytes, is32BitAddressing, String::Format::ConvertEFIStatus(Status)), 300);
 
         }else{ // Use 32 Bit Addressing
@@ -271,7 +271,7 @@ namespace Memory::Allocate{
             if(NextAddressAfterAllocated >= Address32Bit::OutsideRangeAddress){
                 Status = EFI_OUT_OF_RESOURCES;
                 PrintTo::Everything(String::Format::ToString(&StringBuffer[0], StringBufferSize, 
-                    "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %llu]: %a\n", 
+                    "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %b]: %a\n", 
                     200, SizeInBytes, AlignByBytes, is32BitAddressing, String::Format::ConvertEFIStatus(Status)), 300);
                 return Status; 
             }
@@ -289,7 +289,7 @@ namespace Memory::Allocate{
             Address32Bit::NextAddress = NextAddressAfterAllocated;
 
             PrintTo::Everything(String::Format::ToString(&StringBuffer[0], StringBufferSize, 
-                "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %llu]: %a\n", 
+                "MemoryAddress [SizeInBytes = %llu, AlignByBytes = %llu, is32BitAddressing = %b]: %a\n", 
                 200, SizeInBytes, AlignByBytes, is32BitAddressing, String::Format::ConvertEFIStatus(Status)), 300);
                 
         }
